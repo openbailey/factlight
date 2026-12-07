@@ -1,0 +1,330 @@
+{
+ "sources": {
+  "ipcc-summary.pdf": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf",
+  "world-bank-energy-use.csv": "https://api.worldbank.org/v2/en/indicator/EG.USE.PCAP.KG.OE?downloadformat=csv",
+  "who-ambient-outdoor-air-qual.html": "https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health",
+  "who-climate-change-and-healt.html": "https://www.who.int/news-room/fact-sheets/detail/climate-change-and-health"
+ },
+ "sentences": [
+  {
+   "text": "In the decade from 2011 to 2020, land surfaces had warmed about 0.7°C more than the ocean surface, measured against 1850–1900.",
+   "label": "true",
+   "type": "derived",
+   "source": "ipcc-summary.pdf, page 10",
+   "quote": "with larger increases over land (1.59 [1.34 to 1.83]°C) than over the ocean (0.88 [0.68 to 1.01]°C)",
+   "note": ""
+  },
+  {
+   "text": "Roughly two-fifths of all the net carbon dioxide that people emitted between 1850 and 2019 was released in the last three decades of that period.",
+   "label": "true",
+   "type": "fraction",
+   "source": "ipcc-summary.pdf, page 10",
+   "quote": "about 42% occurred between 1990 and 2019",
+   "note": ""
+  },
+  {
+   "text": "Since 1990, carbon dioxide from fossil fuels and industry has shown the fastest relative growth of any group of greenhouse gases.",
+   "label": "wrong",
+   "type": "swapped attribution",
+   "source": "ipcc-summary.pdf, page 10",
+   "quote": "whereas the highest relative growth occurred in fluorinated gases (F-gases), starting from low levels in 1990",
+   "note": "Fluorinated gases had the highest relative growth; CO2 from fossil fuels and industry had the largest share and absolute growth."
+  },
+  {
+   "text": "Between 2006 and 2018 the average rate of sea level rise was nearly three times that of 1901 to 1971.",
+   "label": "true",
+   "type": "derived",
+   "source": "ipcc-summary.pdf, page 11",
+   "quote": "The average rate of sea level rise was 1.3 [0.6 to 2.1] mm yr-1 between 1901 and 1971, increasing to 1.9 [0.8 to 2.9] mm yr-1 between 1971 and 2006, and further increasing to 3.7 [3.2 to 4.2] mm yr-1 between 2006 and 2018",
+   "note": ""
+  },
+  {
+   "text": "Extreme sea levels classed as once-in-a-century events now occur at least once a year at more than half of all tide gauge locations.",
+   "label": "wrong",
+   "type": "projection presented as observation",
+   "source": "ipcc-summary.pdf, page 19",
+   "quote": "current 1-in-100 year extreme sea level events are projected to occur at least annually in more than half of all tide gauge locations by 2100 under all considered scenarios",
+   "note": "This is a projection for 2100; today these are still 1-in-100 year events."
+  },
+  {
+   "text": "Looking much further ahead, the IPCC has high confidence that seas will rise by about 2 to 3 metres over the next 2,000 years if warming is held to 1.5°C.",
+   "label": "wrong",
+   "type": "changed confidence level",
+   "source": "ipcc-summary.pdf, page 24",
+   "quote": "Over the next 2000 years, global mean sea level will rise by about 2–3 m if warming is limited to 1.5°C and 2–6 m if limited to 2°C (low confidence)",
+   "note": "The finding carries low confidence."
+  },
+  {
+   "text": "About half of humanity experiences severe water scarcity for at least part of the year, a problem for which climatic factors alone are responsible.",
+   "label": "wrong",
+   "type": "contributing factor turned into sole cause",
+   "source": "ipcc-summary.pdf, page 12",
+   "quote": "Roughly half of the world’s population currently experience severe water scarcity for at least part of the year due to a combination of climatic and non-climatic drivers",
+   "note": "Scarcity results from a combination of climatic and non-climatic drivers."
+  },
+  {
+   "text": "World Bank data put average global energy use in 2024 at just under 1,900 kilograms of oil equivalent per person.",
+   "label": "true",
+   "type": "rounded",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BQ265=1892.15784328902",
+   "note": ""
+  },
+  {
+   "text": "That was about 16% higher than in 1990.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "AI265=1625.9716920622; BQ265=1892.15784328902",
+   "note": ""
+  },
+  {
+   "text": "All four income groups, from low to high, used more energy per person in 2024 than they had in 1990.",
+   "label": "wrong",
+   "type": "false \"all\"",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "AI142=497.375192776769; BQ142=361.901194898117; AI101=4706.41358839799; BQ101=4453.54468287492",
+   "note": "Use per person fell in the low-income and high-income groups; only the two middle-income groups rose."
+  },
+  {
+   "text": "High-income countries averaged about twelve times the per-person consumption of low-income countries in 2024.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BQ101=4453.54468287492; BQ142=361.901194898117",
+   "note": ""
+  },
+  {
+   "text": "Lower-middle-income countries averaged around 2,180 kilograms of oil equivalent per person that year.",
+   "label": "wrong",
+   "type": "another group",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BQ145=640.467621692312; BQ255=2183.05034967864",
+   "note": "About 640 kg; 2,183 kg is the upper-middle-income figure."
+  },
+  {
+   "text": "Iceland had the highest energy use per person of any country with 2024 data, followed by Qatar.",
+   "label": "true",
+   "type": "table",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BQ120=16248.004624604; BQ206=15155.2146017634; BQ248=10505.9986095456",
+   "note": ""
+  },
+  {
+   "text": "Only three countries exceeded 10,000 kilograms of oil equivalent per person in 2024.",
+   "label": "true",
+   "type": "count",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BQ120=16248.004624604; BQ206=15155.2146017634; BQ248=10505.9986095456; BQ133=9893.2441400675",
+   "note": ""
+  },
+  {
+   "text": "The average person in the United States used a little over eight times as much energy as the average person in India in 2024.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BQ257=6453.63383292778; BQ115=776.537171149878",
+   "note": ""
+  },
+  {
+   "text": "China’s energy use per person more than tripled between 2000 and 2024.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "AS46=898.073188501035; BQ46=2946.80707657454",
+   "note": ""
+  },
+  {
+   "text": "China overtook the United Kingdom on this measure in 2020.",
+   "label": "true",
+   "type": "table",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BL46=2399.53314162665; BL87=2516.08673070511; BM46=2466.93542390305; BM87=2317.54743041471",
+   "note": ""
+  },
+  {
+   "text": "South Korea, despite its rapid growth, still used less energy per person than Japan in 2024.",
+   "label": "wrong",
+   "type": "reversed ranking",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BQ132=5564.26057364945; BQ125=3004.22677482281",
+   "note": "South Korea used far more: about 5,564 kg against 3,004 kg in Japan."
+  },
+  {
+   "text": "Germany’s energy use per person dropped by about 35% between 1990 and 2024.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "AI61=4421.75298411525; BQ61=2874.38339733752",
+   "note": ""
+  },
+  {
+   "text": "In the United States, the highest level recorded since 1990 came in 2005, and consumption per person has stayed below it ever since.",
+   "label": "wrong",
+   "type": "another year",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "AS257=8055.14548852416; AX257=7843.3910574627",
+   "note": "The peak was in 2000 (about 8,055 kg), not 2005 (about 7,843 kg)."
+  },
+  {
+   "text": "Ukraine’s energy use per person plunged in 2022 and then kept falling in both 2023 and 2024.",
+   "label": "wrong",
+   "type": "reversed direction",
+   "source": "world-bank-energy-use.csv, page 1",
+   "quote": "BN254=2096.67791013327; BO254=1481.40576665046; BP254=1551.95563857347; BQ254=1642.14679833332",
+   "note": "It rose in both 2023 and 2024 after the 2022 drop."
+  },
+  {
+   "text": "About 3.7 million of the premature deaths attributed to outdoor air pollution in 2019 occurred in low- and middle-income countries.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-ambient-outdoor-air-qual.html, page 1",
+   "quote": "with 89% (of the 4.2 million premature deaths) occurring in these areas",
+   "note": ""
+  },
+  {
+   "text": "The World Health Organization’s 2019 estimate of deaths from outdoor air pollution covers cities only and leaves out rural areas.",
+   "label": "wrong",
+   "type": "false \"only\" (scope)",
+   "source": "who-ambient-outdoor-air-qual.html, page 1",
+   "quote": "Ambient (outdoor) air pollution in both cities and rural areas was estimated to cause 4.2 million premature deaths worldwide per year in 2019",
+   "note": "The estimate covers both cities and rural areas."
+  },
+  {
+   "text": "Ischaemic heart disease and stroke accounted for just over two-thirds of these deaths.",
+   "label": "true",
+   "type": "fraction",
+   "source": "who-ambient-outdoor-air-qual.html, page 1",
+   "quote": "some 68% of outdoor air pollution related premature deaths were due to ischaemic heart disease and stroke",
+   "note": ""
+  },
+  {
+   "text": "Together, the two conditions caused 54% more outdoor air pollution deaths than chronic obstructive pulmonary disease did.",
+   "label": "wrong",
+   "type": "percent vs percentage points",
+   "source": "who-ambient-outdoor-air-qual.html, page 1",
+   "quote": "some 68% of outdoor air pollution related premature deaths were due to ischaemic heart disease and stroke, 14% were due to chronic obstructive pulmonary disease",
+   "note": "The shares (68% and 14%) differ by 54 percentage points; heart disease and stroke caused almost five times as many deaths."
+  },
+  {
+   "text": "New Delhi had the highest annual average concentration of fine particles of any capital city in 2023.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "All WHO Member States approved a resolution on the health impact of air pollution in 2015, and a road map for action followed in 2016.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-ambient-outdoor-air-qual.html, page 4",
+   "quote": "at the World Health Assembly in 2015, complemented by a road map for action the following year",
+   "note": ""
+  },
+  {
+   "text": "When the WHO revised its air quality guidelines in 2021, it halved the recommended annual limit for PM2.5 from 10 to 5 micrograms per cubic metre.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "Meeting the first interim target in the guidelines, set at 35 micrograms per cubic metre, would save around 300,000 lives worldwide each year.",
+   "label": "true",
+   "type": "paraphrase",
+   "source": "who-ambient-outdoor-air-qual.html, page 3",
+   "quote": "through the achievement of interim target one (35 µg/m3), around 300 000 deaths would be saved worldwide annually",
+   "note": ""
+  },
+  {
+   "text": "Vector-borne diseases already kill more than 700,000 people a year, and the number may rise unless preventive action is taken.",
+   "label": "true",
+   "type": "paraphrase",
+   "source": "who-climate-change-and-healt.html, page 2",
+   "quote": "Without preventive actions, deaths from such diseases, currently over 700 000 annually, may rise",
+   "note": ""
+  },
+  {
+   "text": "The summer heat of 2022 was linked to more than 60,000 deaths across Europe.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "By 2030, the direct damage costs to health are expected to reach between US$ 2 trillion and US$ 4 trillion a year.",
+   "label": "wrong",
+   "type": "wrong scale",
+   "source": "who-climate-change-and-healt.html, page 1",
+   "quote": "is estimated to be between US$ 2–4 billion per year by 2030",
+   "note": "US$ 2–4 billion per year, not trillion."
+  },
+  {
+   "text": "Close to one in eight people worldwide spend at least a tenth of their household budget on health care.",
+   "label": "true",
+   "type": "fraction",
+   "source": "who-climate-change-and-healt.html, page 3",
+   "quote": "Over 930 million people – around 12% of the world’s population – spend at least 10% of their household budget to pay for health care",
+   "note": ""
+  },
+  {
+   "text": "At least eighteen countries have managed to keep cutting both their production-based greenhouse gas emissions and their consumption-based carbon dioxide emissions for more than a decade.",
+   "label": "true",
+   "type": "spelled-out",
+   "source": "ipcc-summary.pdf, page 16",
+   "quote": "At least 18 countries have sustained absolute production-based GHG and consumption-based CO2 reductions25 for longer than 10 years",
+   "note": ""
+  },
+  {
+   "text": "The unit cost of wind energy fell by more than half between 2010 and 2019.",
+   "label": "true",
+   "type": "rounded",
+   "source": "ipcc-summary.pdf, page 17",
+   "quote": "From 2010 to 2019 there have been sustained decreases in the unit costs of solar energy (85%), wind energy (55%), and lithium-ion batteries (85%)",
+   "note": ""
+  },
+  {
+   "text": "Electric cars made up about 14% of all new cars sold worldwide in 2022.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "Even so, the IPCC projects that the world will warm by 3.2°C by 2100 whether or not governments strengthen their policies.",
+   "label": "wrong",
+   "type": "conditional finding presented as unconditional",
+   "source": "ipcc-summary.pdf, page 17",
+   "quote": "Without a strengthening of policies, global warming of 3.2 [2.2 to 3.5] °C is projected by 2100",
+   "note": "The 3.2°C projection applies only if policies are not strengthened; stronger mitigation pathways limit warming to 1.5°C or 2°C."
+  },
+  {
+   "text": "In scenarios that hold warming to 2°C or 1.5°C, average yearly investment in mitigation from 2020 to 2030 would have to be three to six times current levels.",
+   "label": "true",
+   "type": "range",
+   "source": "ipcc-summary.pdf, page 39",
+   "quote": "Average annual modelled mitigation investment requirements for 2020 to 2030 in scenarios that limit warming to 2°C or 1.5°C are a factor of three to six greater than current levels",
+   "note": ""
+  },
+  {
+   "text": "By central estimates, emissions from 1850 to 2019 had already used up about four-fifths of the total carbon budget for a 67% chance of limiting warming to 2°C.",
+   "label": "wrong",
+   "type": "wrong denominator",
+   "source": "ipcc-summary.pdf, page 26",
+   "quote": "amount to about four fifths45 of the total carbon budget for a 50% probability of limiting global warming to 1.5°C (central estimate about 2900 GtCO2), and to about two thirds46 of the total carbon budget for a 67% probability to limit global warming to 2°C",
+   "note": "Four-fifths refers to the 1.5°C (50%) budget; for 2°C (67%) it is about two-thirds."
+  },
+  {
+   "text": "In modelled pathways that limit warming to 2°C with a likelihood above 67%, greenhouse gas emissions in 2035 are a little over a third below their 2019 level at the median.",
+   "label": "true",
+   "type": "table",
+   "source": "ipcc-summary.pdf, page 27",
+   "quote": "GHG 21 [1-42] 35 [22-55] 46 [34-63] 64 [53-77]",
+   "note": ""
+  }
+ ]
+}

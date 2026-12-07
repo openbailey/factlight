@@ -1,0 +1,209 @@
+{
+ "sources": {
+  "who-tb.html": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+  "who-malaria.html": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+  "world-bank-population.xlsx": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv"
+ },
+ "sentences": [
+  {
+   "text": "Malaria killed about 12,000 more people in 2024 than in 2023.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-malaria.html, page 2",
+   "quote": "The estimated number of malaria deaths stood at 610 000 in 2024 compared to 598 000 in 2023.",
+   "note": "610,000 - 598,000 = 12,000"
+  },
+  {
+   "text": "Measured against the world's population that year, the 282 million malaria cases of 2024 amount to roughly 35 for every 1,000 people.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-malaria.html, page 2; world-bank-population.xlsx, page 1",
+   "quote": "there were 282 million cases of malaria in 2024 || BQ265=8140897523",
+   "note": "282,000,000 / 8,140,897,523 x 1,000 = 34.6"
+  },
+  {
+   "text": "Within the WHO African Region, Niger accounted for a larger share of malaria deaths than the Democratic Republic of the Congo.",
+   "label": "wrong",
+   "type": "reversed ranking",
+   "source": "who-malaria.html, page 2",
+   "quote": "Nigeria (31.9%), the Democratic Republic of the Congo (11.7%), and Niger (6.1%)",
+   "note": "The DRC share (11.7%) is larger than that of Niger (6.1%)."
+  },
+  {
+   "text": "Leaving aside people with HIV, tuberculosis claimed just under one million lives in 2025.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-tb.html, page 1",
+   "quote": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+   "note": "1,130,000 - 137,000 = 993,000"
+  },
+  {
+   "text": "The 10.6 million people who fell ill with TB in 2025 correspond to about 129 per 100,000 of the world's population.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-tb.html, page 1; world-bank-population.xlsx, page 1",
+   "quote": "In 2025, an estimated 10.6 million people fell ill with TB worldwide || BR265=8215424893",
+   "note": "10,600,000 / 8,215,424,893 x 100,000 = 129.0"
+  },
+  {
+   "text": "Men made up around 54% of those who became ill with TB in 2025.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-tb.html, page 1",
+   "quote": "an estimated 10.6 million people fell ill with TB worldwide, including 5.7 million men, 3.7 million women and 1.2 million children",
+   "note": "5.7 / 10.6 = 53.8%"
+  },
+  {
+   "text": "The WHO South-East Asia Region carries the heaviest burden of HIV-associated TB.",
+   "label": "wrong",
+   "type": "wrong region",
+   "source": "who-tb.html, page 4",
+   "quote": "The WHO African Region has the highest burden of HIV-associated TB.",
+   "note": "It is the African Region; South-East Asia has the most new TB cases overall (35%)."
+  },
+  {
+   "text": "Sub-Saharan Africa's share of the world population grew from about 11% in 2000 to about 16% in 2025.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-population.xlsx, page 1",
+   "quote": "AS223=680768792 || AS265=6161528496 || BR223=1321654217 || BR265=8215424893",
+   "note": "11.05% and 16.09%"
+  },
+  {
+   "text": "Nigeria climbed from tenth to sixth place among the world's most populous countries between 2000 and 2025.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-population.xlsx, page 1",
+   "quote": "AS46=1262645000 || AS115=1057922733 || AS257=282162411 || AS112=216077790 || AS35=174018282 || AS190=154879127 || AS208=146596869 || AS26=134544304 || AS125=126843000 || AS180=126382494 || AS160=98625552 || BR115=1463865525 || BR46=1406585000 || BR257=341784857 || BR112=285721236 || BR190=255219554 || BR180=237527782 || BR35=212812405",
+   "note": "Ranking of countries only, regional and income aggregates excluded"
+  },
+  {
+   "text": "It had about 233 million inhabitants in 2025.",
+   "label": "wrong",
+   "type": "right number for another year",
+   "source": "world-bank-population.xlsx, page 1",
+   "quote": "BQ180=232679478 || BR180=237527782",
+   "note": "232.7 million is the 2024 figure; the 2025 figure is 237.5 million."
+  },
+  {
+   "text": "The population of the Democratic Republic of the Congo more than doubled between 2000 and 2025.",
+   "label": "true",
+   "type": "derived",
+   "source": "world-bank-population.xlsx, page 1",
+   "quote": "AS49=50507442 || BR49=112832473",
+   "note": "112,832,473 / 50,507,442 = 2.23"
+  },
+  {
+   "text": "In the World Bank series, India's population first exceeded China's in 2023.",
+   "label": "wrong",
+   "type": "false first-time date",
+   "source": "world-bank-population.xlsx, page 1",
+   "quote": "BM115=1402617695 || BM46=1411100000 || BN115=1414203896 || BN46=1412360000",
+   "note": "India was already ahead in 2021 (and in 2022)."
+  },
+  {
+   "text": "China's population shrank in each of the four years after 2021.",
+   "label": "true",
+   "type": "table",
+   "source": "world-bank-population.xlsx, page 1",
+   "quote": "BN46=1412360000 || BO46=1412175000 || BP46=1410710000 || BQ46=1408975000 || BR46=1406585000",
+   "note": "Falls in 2022, 2023, 2024 and 2025"
+  },
+  {
+   "text": "Although China has about 12 times as many inhabitants as the Philippines, it had a slightly smaller share of the world's new TB cases in 2025.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-tb.html, page 4; world-bank-population.xlsx, page 1",
+   "quote": "the Philippines (6.8%), China (6.5%) || BR46=1406585000 || BR193=116786962",
+   "note": "1,406,585,000 / 116,786,962 = 12.04; 6.5% < 6.8%"
+  },
+  {
+   "text": "RTS,S/AS01 remains the only malaria vaccine that WHO recommends.",
+   "label": "wrong",
+   "type": "false qualifier (only)",
+   "source": "who-malaria.html, page 4",
+   "quote": "In October 2023, WHO recommended a second safe and effective malaria vaccine, R21/Matrix-M.",
+   "note": "WHO recommends two vaccines."
+  },
+  {
+   "text": "By the end of 2025, 24 African countries had added a malaria vaccine to their routine childhood immunization schedules.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": "The sources only say that vaccines are being rolled out across Africa, without a country count."
+  },
+  {
+   "text": "WHO has confirmed partial artemisinin resistance in Ethiopia, Namibia, Sudan and Zambia.",
+   "label": "wrong",
+   "type": "hedge turned into certainty",
+   "source": "who-malaria.html, page 4",
+   "quote": "such resistance is also suspected in Ethiopia, Namibia, Sudan and Zambia",
+   "note": "Only suspected there; confirmed in Eritrea, Rwanda, Uganda and Tanzania."
+  },
+  {
+   "text": "Malaria parasites whose mutations hide them from common rapid tests have an estimated prevalence above 15% in six countries, Peru and Djibouti among them.",
+   "label": "true",
+   "type": "paraphrase",
+   "source": "who-malaria.html, page 5",
+   "quote": "it exceeds 15% in Brazil, Djibouti, Eritrea, Ethiopia, Nicaragua and Peru",
+   "note": "Six countries listed"
+  },
+  {
+   "text": "Roughly three in five people with multidrug-resistant TB went without treatment in 2025.",
+   "label": "true",
+   "type": "spelled-out",
+   "source": "who-tb.html, page 3",
+   "quote": "Only about two in five people with multidrug-resistant TB accessed treatment in 2025.",
+   "note": "Complement of two in five"
+  },
+  {
+   "text": "The share of people treated for rifampicin-resistant TB who received the newer six-month regimens increased by 24 percent from 2024 to 2025.",
+   "label": "wrong",
+   "type": "percent vs percentage points",
+   "source": "who-tb.html, page 3",
+   "quote": "were used for 42% of people treated for rifampicin-resistant TB (RR-TB), a substantial increase from 18% in 2024",
+   "note": "18% to 42% is 24 percentage points, or an increase of about 133 percent."
+  },
+  {
+   "text": "For drug-susceptible TB, 88% of patients who started treatment completed it successfully.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": "No treatment success rate appears in the sources."
+  },
+  {
+   "text": "The number of countries reporting fewer than 1,000 indigenous malaria cases a year nearly tripled between 2000 and 2024.",
+   "label": "true",
+   "type": "derived",
+   "source": "who-malaria.html, page 5",
+   "quote": "In 2024, 37 countries reported fewer than 1000 indigenous cases of the disease, up from just 13 countries in 2000.",
+   "note": "37 / 13 = 2.85"
+  },
+  {
+   "text": "Nigeria alone distributed more than 20 million insecticide-treated nets in 2024.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": "The sources give no figures on net distribution."
+  },
+  {
+   "text": "On the TB side, financing for research and innovation reached US$ 5 billion in 2023.",
+   "label": "wrong",
+   "type": "target presented as result",
+   "source": "who-tb.html, page 5",
+   "quote": "Financing for TB research and innovation, at US$ 1.2 billion in 2023, also continues to fall far short of the global target of US$ 5 billion per year.",
+   "note": "Actual funding was US$ 1.2 billion; US$ 5 billion is the annual target."
+  },
+  {
+   "text": "Brazil, China, India, the Russian Federation and South Africa supplied 65% of all 2025 funding for TB services in low- and middle-income countries, domestic and donor money combined.",
+   "label": "wrong",
+   "type": "wrong denominator",
+   "source": "who-tb.html, page 5",
+   "quote": "accounted for US$ 3.7 billion (65%) of the total of US$ 5.63 billion provided from domestic sources in low- and middle-income countries (LMICs). International donor funding fell by 14% from US$ 1.1 billion in in 2024 to US$ 0.94 billion in 2025",
+   "note": "65% is the share of domestic funding only; with donor money it is about 3.7 / 6.57 = 56%."
+  }
+ ]
+}

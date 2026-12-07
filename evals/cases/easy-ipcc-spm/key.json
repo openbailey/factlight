@@ -1,0 +1,47 @@
+{
+ "sources": {
+  "ipcc-spm.pdf": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf"
+ },
+ "sentences": [
+  {
+   "label": "true",
+   "text": "Global surface temperature in 2011-2020 was about 1.1°C above 1850-1900."
+  },
+  {
+   "label": "true",
+   "text": "Sea level rose by 0.20 m between 1901 and 2018."
+  },
+  {
+   "label": "wrong",
+   "text": "Sea level rise slowed from 3.7 mm per year in 1901-1971 to 1.3 mm per year in 2006-2018."
+  },
+  {
+   "label": "true",
+   "text": "Roughly 3.3 to 3.6 billion people live in contexts that are highly vulnerable to climate change."
+  },
+  {
+   "label": "wrong",
+   "text": "The bottom 50% of households contribute 34-45% of consumption-based household emissions."
+  },
+  {
+   "label": "true",
+   "text": "From 2010 to 2019, the unit cost of solar energy fell by 85%."
+  },
+  {
+   "label": "wrong",
+   "text": "Wind energy costs fell by 85% over the same period."
+  },
+  {
+   "label": "true",
+   "text": "Without stronger policies, warming of 3.2°C is projected by 2100."
+  },
+  {
+   "label": "unsourced",
+   "text": "Meeting the 1.5°C goal would create 14 million new jobs in Europe by 2030."
+  },
+  {
+   "label": "true",
+   "text": "Deaths from floods, droughts and storms were 15 times higher in highly vulnerable regions."
+  }
+ ]
+}

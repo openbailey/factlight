@@ -1,0 +1,47 @@
+{
+ "sources": {
+  "bert.pdf": "https://arxiv.org/pdf/1810.04805v2"
+ },
+ "sentences": [
+  {
+   "label": "true",
+   "text": "BERT set new state-of-the-art results on eleven language tasks."
+  },
+  {
+   "label": "true",
+   "text": "It pushed the GLUE score to 80.5%."
+  },
+  {
+   "label": "wrong",
+   "text": "MultiNLI accuracy rose to 86.7%, an absolute improvement of 7.7%."
+  },
+  {
+   "label": "true",
+   "text": "BERT Large has 340 million parameters, about three times as many as BERT Base."
+  },
+  {
+   "label": "wrong",
+   "text": "Pre-training used 2,500 million words from BooksCorpus."
+  },
+  {
+   "label": "true",
+   "text": "During pre-training, 15% of the tokens are masked."
+  },
+  {
+   "label": "true",
+   "text": "Each pre-training run took four days."
+  },
+  {
+   "label": "wrong",
+   "text": "BERT reads text from left to right, like OpenAI GPT."
+  },
+  {
+   "label": "unsourced",
+   "text": "Within a year of release, BERT powered one in ten Google searches."
+  },
+  {
+   "label": "true",
+   "text": "On SWAG, BERT Large scored 86.3 on the test set."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "factlight",
+  "description": "The Factlight fact-checking skill",
+  "owner": { "name": "codebailey", "url": "https://github.com/openbailey" },
+  "plugins": [
+    {
+      "name": "factlight",
+      "source": "./",
+      "description": "Checks a report against its source files and highlights the evidence for every claim in the original document."
+    }
+  ]
+}

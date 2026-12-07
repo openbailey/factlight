@@ -1,0 +1,210 @@
+{
+ "sources": {
+  "attention.pdf": "https://arxiv.org/pdf/1706.03762v7",
+  "bert.pdf": "https://arxiv.org/pdf/1810.04805v2",
+  "llama2.pdf": "https://arxiv.org/pdf/2307.09288v2",
+  "wikipedia-gpt3.html": "https://en.wikipedia.org/wiki/GPT-3"
+ },
+ "sentences": [
+  {
+   "text": "The 2017 paper that introduced the Transformer credits Jakob Uszkoreit with proposing scaled dot-product attention and multi-head attention.",
+   "label": "wrong",
+   "type": "swapped attribution",
+   "source": "attention.pdf, page 1",
+   "quote": "Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation",
+   "note": "Noam Shazeer proposed these; Jakob Uszkoreit proposed replacing RNNs with self-attention."
+  },
+  {
+   "text": "After twelve hours of training on eight GPUs, the base version of the model scored 28.4 BLEU on the WMT 2014 English-to-German test.",
+   "label": "wrong",
+   "type": "right number, wrong model",
+   "source": "attention.pdf, page 8",
+   "quote": "Transformer (base model) 27.3 38.1 3.3 · 1018 Transformer (big) 28.4 41.8 2.3 · 1019",
+   "note": "28.4 belongs to the big model, trained for 3.5 days; the base model trained for 12 hours scored 27.3."
+  },
+  {
+   "text": "The big version had about 213 million parameters, a little more than three times as many as the base version.",
+   "label": "true",
+   "type": "table",
+   "source": "attention.pdf, page 9",
+   "quote": "big 6 1024 4096 16 0.3 300K 4.33 26.4 213",
+   "note": "Base model: 65 million (same table); 213 / 65 = 3.3."
+  },
+  {
+   "text": "The architecture also transferred to English constituency parsing, where it beat the BerkeleyParser even when trained on only some forty thousand Wall Street Journal sentences.",
+   "label": "true",
+   "type": "spelled-out",
+   "source": "attention.pdf, page 10",
+   "quote": "the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences",
+   "note": ""
+  },
+  {
+   "text": "BERT's larger variant stacks 24 layers, four times the depth of the original Transformer's encoder.",
+   "label": "true",
+   "type": "derived",
+   "source": "bert.pdf, page 3",
+   "quote": "BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M)",
+   "note": "The Transformer encoder has N = 6 layers (attention.pdf, page 3); 24 / 6 = 4."
+  },
+  {
+   "text": "It was pre-trained on roughly 3.3 billion words, about three quarters of which came from English Wikipedia.",
+   "label": "true",
+   "type": "derived",
+   "source": "bert.pdf, page 5",
+   "quote": "BooksCorpus (800M words) (Zhu et al., 2015) and English Wikipedia (2,500M words)",
+   "note": "2,500 / 3,300 = 76 percent; the 3.3 billion total is on page 13."
+  },
+  {
+   "text": "During that stage, just one and a half percent of all tokens were swapped for a random word.",
+   "label": "true",
+   "type": "spelled-out",
+   "source": "bert.pdf, page 12",
+   "quote": "random replacement only occurs for 1.5% of all tokens (i.e., 10% of 15%)",
+   "note": ""
+  },
+  {
+   "text": "Google later released a multilingual edition of BERT that covered 104 languages.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "On the official GLUE leaderboard, BERT's score of 80.5 was a relative improvement of 7.7 percent over OpenAI GPT's result.",
+   "label": "wrong",
+   "type": "percent vs percentage points",
+   "source": "bert.pdf, page 6",
+   "quote": "BERTLARGE obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing",
+   "note": "80.5 - 72.8 = 7.7 points in absolute terms; the relative improvement is about 10.6 percent."
+  },
+  {
+   "text": "In an ablation test, putting a BiLSTM on top of the left-to-right version of the model lowered its SQuAD score.",
+   "label": "wrong",
+   "type": "reversed direction",
+   "source": "bert.pdf, page 8",
+   "quote": "we added a randomly initialized BiLSTM on top. This does significantly improve results on SQuAD",
+   "note": "The BiLSTM raised the SQuAD F1 from 77.8 to 84.9; it was the GLUE tasks that suffered."
+  },
+  {
+   "text": "For named entity recognition, using the concatenated top four hidden layers as fixed features came within three tenths of an F1 point of fine-tuning the whole base model on the development set.",
+   "label": "true",
+   "type": "spelled-out",
+   "source": "bert.pdf, page 9",
+   "quote": "The best performing method concatenates the token representations from the top four hidden layers of the pre-trained Transformer, which is only 0.3 F1 behind fine-tuning the entire model.",
+   "note": "Table 7: 96.1 versus 96.4 Dev F1 for BERT-base."
+  },
+  {
+   "text": "OpenAI's original paper described eight sizes of GPT-3, and the largest has 1,400 times as many parameters as the smallest.",
+   "label": "true",
+   "type": "derived",
+   "source": "wikipedia-gpt3.html, page 4",
+   "quote": "GPT-3 Small 125M 12 768 12 64 0.5M",
+   "note": "175 billion / 125 million = 1,400."
+  },
+  {
+   "text": "Measured by raw token count, Common Crawl supplied 60 percent of the text in its pre-training datasets.",
+   "label": "wrong",
+   "type": "wrong denominator",
+   "source": "wikipedia-gpt3.html, page 3",
+   "quote": "Sixty percent of the weighted pre-training dataset for GPT-3 comes from a filtered version of Common Crawl consisting of 410 billion byte-pair-encoded tokens.",
+   "note": "60 percent is the weighted share; by raw tokens it is 410 of 499 billion, about 82 percent."
+  },
+  {
+   "text": "When 80 people in the United States were asked whether short articles had been written by a human or by GPT-3, they did only slightly better than chance.",
+   "label": "true",
+   "type": "paraphrase",
+   "source": "wikipedia-gpt3.html, page 3",
+   "quote": "The participants judged correctly 52% of the time, doing only slightly better than random guessing.",
+   "note": "80 US subjects, articles of about 200 words."
+  },
+  {
+   "text": "By March 2021, more than 300 applications were running on GPT-3 through OpenAI's API.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "Meta's Llama 2 models accept up to 4,096 tokens of context, twice the window of GPT-3.",
+   "label": "true",
+   "type": "derived",
+   "source": "llama2.pdf, page 47",
+   "quote": "We expand the context window for Llama 2 from 2048 tokens to 4096 tokens.",
+   "note": "GPT-3 has a 2,048-token window (wikipedia-gpt3.html, page 2)."
+  },
+  {
+   "text": "Every size in the family, from 7B to 70B, uses grouped-query attention.",
+   "label": "wrong",
+   "type": "false qualifier ('every')",
+   "source": "llama2.pdf, page 6",
+   "quote": "Bigger models — 34B and 70B — use Grouped-Query Attention (GQA) for improved inference scalability.",
+   "note": "Only the 34B and 70B models use it; Table 1 marks the 7B and 13B models as not using it."
+  },
+  {
+   "text": "The 70B model alone accounted for more than half of the estimated carbon emissions from pretraining the family.",
+   "label": "true",
+   "type": "derived",
+   "source": "llama2.pdf, page 7",
+   "quote": "70B 1720320 400 291.42 Total 3311616 539.00",
+   "note": "291.42 / 539.00 = 54 percent."
+  },
+  {
+   "text": "On the HumanEval coding benchmark, the 70B model came out ahead of GPT-3.5.",
+   "label": "wrong",
+   "type": "reversed ranking",
+   "source": "llama2.pdf, page 8",
+   "quote": "HumanEval (0-shot) 48.1 67.0 26.2 – 29.9",
+   "note": "GPT-3.5 scored 48.1 and Llama 2 70B only 29.9."
+  },
+  {
+   "text": "Meta stopped collecting annotations for supervised fine-tuning after gathering roughly 27,500 of them.",
+   "label": "true",
+   "type": "rounded",
+   "source": "llama2.pdf, page 9",
+   "quote": "We stopped annotating SFT after collecting a total of 27,540 annotations.",
+   "note": ""
+  },
+  {
+   "text": "Among the fine-tuned chat models, the 34B version rather than the 70B one posted the family's best TruthfulQA score.",
+   "label": "true",
+   "type": "table",
+   "source": "llama2.pdf, page 31",
+   "quote": "7B 57.04 0.00 13B 62.18 0.00 34B 67.20 0.02 70B 64.14 0.01",
+   "note": "Table 14: 67.20 for 34B versus 64.14 for 70B."
+  },
+  {
+   "text": "The authors demonstrate that a larger volume of pretraining data caused the higher toxicity they measured in the pretrained 13B and 70B models.",
+   "label": "wrong",
+   "type": "hedge turned into certainty",
+   "source": "llama2.pdf, page 22",
+   "quote": "We also observe an increase in toxicity in the pretrained 13B and 70B Llama 2, which may result from larger pretraining data or a different dataset mix.",
+   "note": "The authors only say it may result from more data or a different mix, and that further evidence is still needed."
+  },
+  {
+   "text": "Over several rounds of red teaming, the number of prompts per person per hour that drew a violating response from the 7B model fell by three quarters.",
+   "label": "true",
+   "type": "derived",
+   "source": "llama2.pdf, page 29",
+   "quote": "on our 7B model, we had an evolution of γ : 1.8 → 0.45 over several red teaming iterations and model refinements",
+   "note": "0.45 is a quarter of 1.8."
+  },
+  {
+   "text": "Even when tuned with all of the safety data, the chat model wrongly refused about one in twenty prompts in the helpfulness test set.",
+   "label": "wrong",
+   "type": "wrong scale",
+   "source": "llama2.pdf, page 26",
+   "quote": "false refusal is overall rare—approximately 0.05%—on the helpfulness dataset, even with 100% safety data",
+   "note": "The rate was about 0.05 percent, or one in two thousand, not 5 percent."
+  },
+  {
+   "text": "Within a week of the release, Meta had received more than 150,000 download requests for the models.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "sources": {
+  "nist-ai-rmf.pdf": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+ },
+ "sentences": [
+  {
+   "label": "true",
+   "text": "NIST published the AI Risk Management Framework in January 2023."
+  },
+  {
+   "label": "wrong",
+   "text": "Following the framework is mandatory for organizations of all sizes."
+  },
+  {
+   "label": "true",
+   "text": "Its core has four functions: Govern, Map, Measure and Manage."
+  },
+  {
+   "label": "wrong",
+   "text": "Map is the cross-cutting function that informs the other three."
+  },
+  {
+   "label": "true",
+   "text": "A formal review is expected no later than 2028."
+  },
+  {
+   "label": "true",
+   "text": "NIST describes three major categories of AI bias."
+  },
+  {
+   "label": "wrong",
+   "text": "Accountable and Transparent is the base on which the other trustworthiness characteristics rest."
+  },
+  {
+   "label": "unsourced",
+   "text": "More than 60% of Fortune 500 companies have adopted the framework."
+  },
+  {
+   "label": "true",
+   "text": "Three workshops helped shape the document."
+  },
+  {
+   "label": "true",
+   "text": "Most users would start with the Map function after putting Govern outcomes in place."
+  }
+ ]
+}

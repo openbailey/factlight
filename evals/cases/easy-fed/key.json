@@ -1,0 +1,47 @@
+{
+ "sources": {
+  "fed.pdf": "https://www.federalreserve.gov/publications/files/2023-report-economic-well-being-us-households-202405.pdf"
+ },
+ "sentences": [
+  {
+   "label": "true",
+   "text": "In 2023, 72% of adults said they were doing at least okay financially."
+  },
+  {
+   "label": "wrong",
+   "text": "The recent high was 78%, reached in 2022."
+  },
+  {
+   "label": "true",
+   "text": "Among parents living with children under 18, the share fell by 5 percentage points from 2022."
+  },
+  {
+   "label": "true",
+   "text": "About 63% of adults would cover a $400 emergency expense using only cash or its equivalent."
+  },
+  {
+   "label": "wrong",
+   "text": "Median monthly rent was $1,100, up 10 percentage points from 2022."
+  },
+  {
+   "label": "true",
+   "text": "Some 19% of renters had been behind on rent at some point in the past year."
+  },
+  {
+   "label": "wrong",
+   "text": "Among adults with incomes below $25,000, 94% had a bank account."
+  },
+  {
+   "label": "true",
+   "text": "Buy Now, Pay Later was used by 14% of adults in the prior 12 months."
+  },
+  {
+   "label": "unsourced",
+   "text": "Buy Now, Pay Later users carried an average balance of $640."
+  },
+  {
+   "label": "true",
+   "text": "The share of non-retirees who thought their retirement savings were on track rose from 31% to 34%."
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "sources": {
+  "shed2021.pdf": "https://www.federalreserve.gov/publications/files/2021-report-economic-well-being-us-households-202205.pdf",
+  "shed2022.pdf": "https://www.federalreserve.gov/publications/files/2022-report-economic-well-being-us-households-202305.pdf",
+  "shed2023.pdf": "https://www.federalreserve.gov/publications/files/2023-report-economic-well-being-us-households-202405.pdf",
+  "shed2024.pdf": "https://www.federalreserve.gov/publications/files/2024-report-economic-well-being-us-households-202505.pdf"
+ },
+ "sentences": [
+  {
+   "text": "The 2024 edition of the Federal Reserve's household survey rests on a final sample of 12,295 respondents, which is 895 more than the year before.",
+   "label": "true",
+   "type": "derived",
+   "source": "shed2024.pdf, page 81",
+   "quote": "final sample used in the report included 12,295 respondents",
+   "note": "12,295 - 11,400 = 895; 2023 sample from shed2023.pdf, page 75."
+  },
+  {
+   "text": "Parents living with children under 18 had a rough stretch, with the share doing at least okay financially dropping by eleven percentage points between the 2021 and 2023 surveys.",
+   "label": "true",
+   "type": "spelled-out",
+   "source": "shed2023.pdf, page 11",
+   "quote": "The share of parents doing at least okay financially fell to 64 percent in 2023, down 5 percentage points from the prior year and down 11 percentage points from 2021",
+   "note": ""
+  },
+  {
+   "text": "The 2021 report established that the expanded Child Tax Credit caused that year's jump in parents' financial well-being.",
+   "label": "wrong",
+   "type": "hedge turned into certainty",
+   "source": "shed2021.pdf, page 14",
+   "quote": "A potential explanation for the large rise in financial well-being among parents is the expansion of the CTC.",
+   "note": "The report offers the credit only as a potential explanation, alongside the return to in-person schooling."
+  },
+  {
+   "text": "Between 2022 and 2023, financial well-being slipped in every racial and ethnic group the survey reports on.",
+   "label": "wrong",
+   "type": "false qualifier ('every')",
+   "source": "shed2023.pdf, page 10",
+   "quote": "In contrast, Black adults saw an increase in well-being, with the share doing at least okay climbing 4 percentage points to",
+   "note": "Asian, Hispanic and White adults ticked down, but Black adults rose 4 points, from 64 to 68 percent (continues on page 11)."
+  },
+  {
+   "text": "The share of adults rating the national economy as good or excellent grew by only 7 percent from 2023 to 2024.",
+   "label": "wrong",
+   "type": "percent vs percentage points",
+   "source": "shed2024.pdf, page 15",
+   "quote": "The share rating the national economy as “good” or “excellent” rose to 29 percent in 2024, up 7 percentage points over the prior year",
+   "note": "The rise was 7 percentage points, from 22 to 29 percent, which is a relative increase of roughly a third."
+  },
+  {
+   "text": "Even so, the gap between the share of people doing at least okay with their own finances and the share rating the national economy favorably shrank from 55 percentage points in 2022 to about 44 in 2024.",
+   "label": "true",
+   "type": "derived",
+   "source": "shed2022.pdf, page 17",
+   "quote": "widening from 26 percentage points in 2019 to 55 percentage points in 2022",
+   "note": "2024: 73 percent doing okay or living comfortably minus 29 percent rating the national economy good or excellent = 44 (shed2024.pdf, pages 9 and 15)."
+  },
+  {
+   "text": "The 2024 survey was the first in which more adults reported a year-on-year rise in monthly spending than a rise in monthly income.",
+   "label": "wrong",
+   "type": "false qualifier ('the first')",
+   "source": "shed2024.pdf, page 37",
+   "quote": "This is the third consecutive year that the share who said their monthly spending increased was higher than the share who said their monthly income increased.",
+   "note": "It was the third consecutive year, not the first."
+  },
+  {
+   "text": "Fully remote work has receded among people who work for someone else, from 29 percent in 2020 to 16 percent in 2024.",
+   "label": "true",
+   "type": "paraphrase",
+   "source": "shed2024.pdf, page 26",
+   "quote": "In 2020, during the pandemic, 29 percent of people working for someone else did so entirely from home, but a smaller 16 percent did so in 2024.",
+   "note": ""
+  },
+  {
+   "text": "In 2022, employees who worked from home were about as likely to look for another job over a full-time in-person mandate as they would be over a pay cut of two to three percent.",
+   "label": "true",
+   "type": "spelled-out",
+   "source": "shed2022.pdf, page 27",
+   "quote": "the likelihood of looking for another job after a full-time in-person work requirement is consistent with that expected from a 2 to 3 percent pay cut",
+   "note": ""
+  },
+  {
+   "text": "Among prime-age adults in 2023, 11 percent of those with a criminal conviction were not working at least partly because they could not find a job, compared with 6 percent of those who had never been arrested.",
+   "label": "true",
+   "type": "paraphrase",
+   "source": "shed2023.pdf, page 30",
+   "quote": "Eleven percent of prime-age adults with a conviction indicated that they were not working because they could not find work, compared with 6 percent of those with no arrest record",
+   "note": ""
+  },
+  {
+   "text": "Seventy-eight percent of people who sold or rented out items as a gig in 2024 agreed that it let them work flexible hours.",
+   "label": "wrong",
+   "type": "right number, wrong group",
+   "source": "shed2024.pdf, page 22",
+   "quote": "Seventy-eight percent of those who did short-term tasks using an app or website said that gig work gave them flexibility, far exceeding the 48 percent of those who did sales or rental activities who agreed with this statement.",
+   "note": "78 percent applies to app- or website-based tasks; for selling or renting the figure is 48 percent."
+  },
+  {
+   "text": "When monthly Child Tax Credit payments arrived in 2021, more than half of recipients with incomes of at least $100,000 saved the largest portion, while fewer than one in five of those earning under $25,000 did.",
+   "label": "true",
+   "type": "paraphrase",
+   "source": "shed2021.pdf, page 26",
+   "quote": "54 percent of recipients with income of at least $100,000 saved the largest portion of their credit, whereas only 18 percent of recipients with income less than $25,000 did so",
+   "note": ""
+  },
+  {
+   "text": "About one in ten parents who paid for childcare in 2024 had part of the bill covered by an employer.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "In 2023, nearly a quarter of Buy Now, Pay Later users were late with a payment.",
+   "label": "wrong",
+   "type": "right number, wrong year",
+   "source": "shed2024.pdf, page 7",
+   "quote": "Nearly one-fourth were late making a payment, compared with 18 percent in the prior year.",
+   "note": "Nearly a quarter (24 percent) is the 2024 figure; in 2023 it was 18 percent."
+  },
+  {
+   "text": "Of everyone who used Buy Now, Pay Later in 2024, 57 percent were charged extra for paying late.",
+   "label": "wrong",
+   "type": "wrong denominator",
+   "source": "shed2024.pdf, page 62",
+   "quote": "Fifty-seven percent of those late making a payment (13 percent of those who used BNPL) said they were charged extra for being late.",
+   "note": "57 percent is the share of late payers; among all users it is 13 percent."
+  },
+  {
+   "text": "Users of these plans with family incomes below $25,000 were roughly three times as likely to pay late in 2024 as users with incomes of $100,000 or more.",
+   "label": "true",
+   "type": "table",
+   "source": "shed2024.pdf, page 63",
+   "quote": "Less than $25,000 16 40 $25,000–$49,999 19 26 $50,000–$99,999 16 21 $100,000 or more 11 13",
+   "note": "Table 34: 40 percent versus 13 percent, a ratio of about 3.1."
+  },
+  {
+   "text": "Since 2015, credit card ownership has increased, and the share of cardholders who carry a balance has climbed 11 percentage points as well.",
+   "label": "wrong",
+   "type": "reversed direction",
+   "source": "shed2024.pdf, page 61",
+   "quote": "46 percent of credit card owners said they carried a balance at least once during the prior 12 months, down 11 percentage points since 2015",
+   "note": "Ownership rose, but carrying a balance fell by 11 points, from 57 to 46 percent."
+  },
+  {
+   "text": "Seventy-two percent of Black cardholders carried a balance at least once in the year before the 2024 survey, against a quarter of Asian cardholders.",
+   "label": "true",
+   "type": "table",
+   "source": "shed2024.pdf, page 61",
+   "quote": "White 86 40 35 Black 69 72 50 Hispanic 72 60 43 Asian 89 25 22",
+   "note": "Table 32, middle column (among credit card holders)."
+  },
+  {
+   "text": "The 2024 survey also put a price on financial crime, and by its estimates consumers got back one quarter of the $84 billion taken through fraud that did not involve credit cards.",
+   "label": "true",
+   "type": "derived",
+   "source": "shed2024.pdf, page 64",
+   "quote": "The total amount of non-credit-card fraud was an estimated $84 billion in 2024. Consumers reported recovering $21 billion of that",
+   "note": "21 / 84 = 25 percent."
+  },
+  {
+   "text": "Roughly four in ten victims of that kind of fraud reported the incident to the police.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "The median rent that tenants reported went up by a fifth in two years, reaching $1,200 in 2024.",
+   "label": "true",
+   "type": "derived",
+   "source": "shed2024.pdf, page 68",
+   "quote": "The median reported rent was $1,100 in 2023 and $1,000 in 2022.",
+   "note": "$1,000 in 2022 to $1,200 in 2024 is +20 percent."
+  },
+  {
+   "text": "In 2022, the typical renter spent just under a third of family income on rent, close to double what the typical homeowner with a mortgage spent on the mortgage payment.",
+   "label": "true",
+   "type": "rounded",
+   "source": "shed2022.pdf, page 55",
+   "quote": "Renters paid a median of 32 percent of their family income on rent, nearly twice that of homeowners.",
+   "note": "Median mortgage payment-to-income ratio is 17 percent (shed2022.pdf, page 54)."
+  },
+  {
+   "text": "Based on its own survey answers, the Federal Reserve Board put unpaid back rent in late 2021 at $16.8 billion.",
+   "label": "wrong",
+   "type": "swapped attribution",
+   "source": "shed2021.pdf, page 65",
+   "quote": "These estimates are lower than October 2021 estimates from the Federal Reserve Bank of Philadelphia ($16.8 billion)",
+   "note": "$16.8 billion is the model-based estimate of the Federal Reserve Bank of Philadelphia; the survey-based estimate was $9.3 to $10.9 billion."
+  },
+  {
+   "text": "Just over half of renters had a renters insurance policy in 2023.",
+   "label": "unsourced",
+   "type": "unsourced",
+   "source": "",
+   "quote": "",
+   "note": ""
+  },
+  {
+   "text": "Among homeowners with family incomes under $25,000, nearly three in ten had no homeowners insurance on their primary residence in 2024.",
+   "label": "true",
+   "type": "table",
+   "source": "shed2024.pdf, page 73",
+   "quote": "about 3 in 10 homeowners with income less than $25,000 or whose only asset was their home, went without homeowners insurance",
+   "note": "Table 42 on the same page gives 29 percent."
+  }
+ ]
+}

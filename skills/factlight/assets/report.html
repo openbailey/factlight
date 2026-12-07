@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>{{TITLE}} · Factlight</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1a1d23; --quiet: #5a616d; --line: #d5d9e0; --sheet: #fff; --desk: #e6e9ee;
+  --bad: #b3202a; --bad-ink: #ffc9c4; --good: #1c6b45; --good-ink: #bfe8cd; --none: #7d5200; --none-ink: #ffe2a0;
+  --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --text: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); color: var(--ink); background: var(--sheet); font: 14px/1.5 var(--ui); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.supported { --tone: var(--good); --marker: var(--good-ink); }
+.contradicted { --tone: var(--bad); --marker: var(--bad-ink); }
+.no_source, .unconfirmed { --tone: var(--none); --marker: var(--none-ink); }
+
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 16px 32px; border-bottom: 1px solid var(--line); }
+#headline { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
+#filters { display: flex; flex-wrap: wrap; gap: 8px; }
+#filters button { min-height: 36px; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+#filters button:hover { border-color: var(--tone); }
+#filters button[aria-pressed=true] { background: var(--marker); border-color: var(--tone); }
+#filters button:disabled { opacity: .5; cursor: default; border-color: var(--line); }
+.icon { color: var(--tone); font-weight: 700; margin-right: 6px; }
+
+#report { overflow: auto; padding: 32px 32px 96px; }
+#report > * { max-width: 66ch; margin-inline: auto; }
+article { font: 17px/1.65 var(--text); overflow-wrap: break-word; }
+article h1 { font-size: 28px; line-height: 1.2; margin: 0 0 16px; text-wrap: balance; }
+article h2, article h3 { font-size: 20px; line-height: 1.3; margin: 32px 0 12px; }
+article p, article ul, article ol, article table, article blockquote { margin: 0 0 16px; }
+article li + li { margin-top: 8px; }
+article table { border-collapse: collapse; display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
+article th, article td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); }
+article pre { overflow-x: auto; }
+.claim { cursor: pointer; text-decoration: underline; text-decoration-color: var(--tone); text-decoration-thickness: 2px; text-underline-offset: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 2px; }
+.claim.no_source { text-decoration-style: dotted; }
+.claim.unconfirmed { text-decoration-style: dashed; }
+.claim.contradicted { background: var(--marker); text-decoration-style: wavy; text-decoration-thickness: 1px; }
+.claim:hover, .claim.current { background: var(--marker); }
+.claim.current { box-shadow: 0 0 0 3px var(--marker); }
+.claim.muted { text-decoration-color: transparent; background: none; }
+.more { margin-top: 12px; color: var(--quiet); overflow-wrap: anywhere; }
+article + .more { margin-top: 48px; }
+.more summary { cursor: pointer; }
+.more li { margin-top: 8px; }
+
+#evidence { min-height: 0; display: flex; flex-direction: column; background: var(--desk); }
+#finding { flex: none; max-height: 50%; overflow: auto; padding: 24px 32px; background: var(--sheet); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.verdict { margin: 0; font-size: 14px; font-weight: 650; color: var(--tone); }
+.steps { display: flex; align-items: center; gap: 4px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.steps button { width: 36px; height: 36px; border-radius: 6px; color: var(--ink); }
+.steps button:hover { background: var(--desk); }
+#close { display: none; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 12px 0 0; }
+dt { color: var(--quiet); }
+dd { margin: 0; overflow-wrap: anywhere; }
+dd.fix { font-size: 20px; line-height: 1.3; font-weight: 650; }
+.proof { margin: 16px 0 0; color: var(--quiet); }
+#tabs { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 32px 0; }
+#tabs button { min-height: 36px; padding: 4px 12px; border-radius: 6px; overflow-wrap: anywhere; text-align: left; }
+#tabs button[aria-pressed=true] { background: var(--sheet); }
+#tabs button:only-child { padding-left: 0; background: none; cursor: default; }
+#viewer { flex: 1; min-height: 0; overflow: auto; padding: 12px 32px 32px; }
+.page { position: relative; background: var(--sheet); box-shadow: 0 1px 3px rgb(26 29 35 / .2); }
+.page img { display: block; width: 100%; height: auto; }
+.sheet { width: max-content; min-width: 100%; padding: 24px; background: var(--sheet); box-shadow: 0 1px 3px rgb(26 29 35 / .2); }
+.prose { max-width: 66ch; width: auto; min-width: 0; font: 15px/1.6 var(--text); overflow-wrap: break-word; }
+.prose h3 { font: 650 15px/1.4 var(--ui); margin: 24px 0 8px; }
+.prose p { margin: 0 0 12px; }
+.prose .scroll { overflow-x: auto; margin: 0 0 16px; }
+.sheet table { border-collapse: collapse; font: 14px/1.5 var(--ui); font-variant-numeric: tabular-nums; }
+.sheet td, .sheet th { border: 1px solid var(--line); padding: 4px 12px; text-align: left; vertical-align: top; max-width: 40ch; }
+.sheet th { color: var(--quiet); font-weight: 400; background: var(--desk); }
+.sheet mark, .sheet td.marked { color: inherit; background: var(--marker); box-shadow: inset 0 -2px var(--tone); }
+.against { --tone: var(--bad); --marker: var(--bad-ink); }
+.ink { position: absolute; background: var(--marker); mix-blend-mode: multiply; border-bottom: 2px solid var(--tone); }
+.empty { max-width: 44ch; margin: 24px 0; color: var(--quiet); }
+
+@media (max-width: 860px) {
+  body { grid-template: auto 1fr / minmax(0, 1fr); }
+  header { padding: 12px 16px; }
+  #report { padding: 24px 16px 96px; }
+  #evidence { position: fixed; inset: auto 0 0; height: 72dvh; box-shadow: 0 -8px 32px rgb(26 29 35 / .25); border-radius: 12px 12px 0 0; overflow: hidden; visibility: hidden; transform: translateY(100%); transition: transform .2s, visibility .2s; }
+  body.open #evidence { visibility: visible; transform: none; }
+  #finding { padding: 12px 16px 16px; border-left: 0; }
+  #close { display: block; }
+  #tabs { padding: 8px 16px 0; }
+  #viewer { padding: 8px 16px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #evidence { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <p id="headline"></p>
+  <div id="filters" role="group" aria-label="Show only"></div>
+</header>
+<main id="report" tabindex="-1">
+  <article>{{REPORT}}</article>
+  <details class="more" id="unchecked" hidden><summary></summary><ul></ul></details>
+  <details class="more" id="unread" hidden><summary></summary><ul></ul></details>
+</main>
+<aside id="evidence" aria-label="Evidence">
+  <div id="finding" aria-live="polite"></div>
+  <div id="tabs" role="group" aria-label="Source pages"></div>
+  <div id="viewer" tabindex="0" aria-label="Source page"></div>
+</aside>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const { claims, views, unchecked, sources, unread } = JSON.parse(document.getElementById("data").textContent);
+const TEXT = {
+  en: {
+    contradicted: "Contradicted", unconfirmed: "Unconfirmed", no_source: "No source", supported: "Supported",
+    headContradicted: (n) => n === 1 ? "1 claim contradicts the sources" : `${n} claims contradict the sources`,
+    headNoSource: (n) => n === 1 ? "1 claim has no source" : `${n} claims have no source`,
+    headUnconfirmed: (n) => n === 1 ? "1 claim needs a look" : `${n} claims need a look`,
+    headSupported: (n) => n === 1 ? "The checked claim is supported" : `All ${n} checked claims are supported`,
+    report: "Report", source: "Source", why: "Why", math: "Math", counted: "Counted", note: "Note", failed: "Check failed",
+    conflict: "Sources disagree", conflictText: "Another passage says something else. See the tab marked \u2260.",
+    proofNumbers: "Checked by code: the evidence is in the source and the numbers match. Meaning judged by AI.",
+    proofQuote: "Checked by code: the evidence is in the source. Meaning judged by AI.",
+    proofFailed: "AI found support, but code could not confirm it. Compare the passage yourself.",
+    nothing: "Nothing in the source files backs this claim. Check it yourself or remove it.",
+    previous: "Previous claim", next: "Next claim", close: "Close evidence", showOnly: "Show only", evidence: "Evidence",
+    unchecked: (n) => n === 1 ? "1 sentence with numbers not fully checked" : `${n} sentences with numbers not fully checked`,
+    unread: (n) => n === 1 ? "1 source not fully read" : `${n} sources not fully read`,
+    pages: (list) => `pages ${list}`, label: (l) => l,
+  },
+  ko: {
+    contradicted: "틀림", unconfirmed: "확인 필요", no_source: "근거 없음", supported: "맞음",
+    headContradicted: (n) => `원문과 다른 주장 ${n}개`,
+    headNoSource: (n) => `근거를 찾지 못한 주장 ${n}개`,
+    headUnconfirmed: (n) => `직접 확인이 필요한 주장 ${n}개`,
+    headSupported: (n) => `확인한 주장 ${n}개가 모두 원문과 일치합니다`,
+    report: "보고서", source: "원문", why: "이유", math: "계산", counted: "개수 확인", note: "참고", failed: "검사 실패",
+    conflict: "출처 간 불일치", conflictText: "다르게 말하는 부분이 있습니다. \u2260 표시가 있는 탭을 확인하세요.",
+    proofNumbers: "코드로 확인: 근거가 원문에 있고 숫자가 일치합니다. 의미는 AI가 판단했습니다.",
+    proofQuote: "코드로 확인: 근거가 원문에 있습니다. 의미는 AI가 판단했습니다.",
+    proofFailed: "AI는 근거를 찾았지만 코드로 확인하지 못했습니다. 원문을 직접 비교하세요.",
+    nothing: "원문 파일에서 이 주장의 근거를 찾지 못했습니다. 직접 확인하거나 삭제하세요.",
+    previous: "이전 주장", next: "다음 주장", close: "근거 닫기", showOnly: "골라 보기", evidence: "근거",
+    unchecked: (n) => `숫자가 있지만 다 확인하지 못한 문장 ${n}개`,
+    unread: (n) => `다 읽지 못한 원문 ${n}개`,
+    pages: (list) => `${list}쪽`,
+    label: (l) => l.replace(/^page (\d+)$/, "$1쪽").replace(/^slide (\d+)$/, "슬라이드 $1").replace(/^part (\d+)$/, "$1번째 부분").replace(/^sheet /, "시트 ").replace(/^full text$/, "전문").replace(/^table$/, "표"),
+  },
+};
+const T = TEXT[document.documentElement.lang] ?? TEXT.en;
+const ICONS = { contradicted: "✕", unconfirmed: "!", no_source: "?", supported: "✓" };
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter((c) => c != null));
+  return node;
+};
+const byId = new Map(claims.map((c) => [c.id, c]));
+const spans = [...document.querySelectorAll("[data-claim]")];
+const order = [...new Set(spans.map((s) => Number(s.dataset.claim)))];
+const count = (kind) => claims.filter((c) => c.verdict === kind).length;
+let filter = null, current = null;
+
+$("headline").textContent = count("contradicted") ? T.headContradicted(count("contradicted"))
+  : count("unconfirmed") ? T.headUnconfirmed(count("unconfirmed"))
+  : count("no_source") ? T.headNoSource(count("no_source")) : T.headSupported(claims.length);
+$("filters").setAttribute("aria-label", T.showOnly);
+$("evidence").setAttribute("aria-label", T.evidence);
+
+for (const kind of Object.keys(ICONS)) {
+  const button = el("button", { type: "button", className: kind, disabled: !count(kind), hidden: kind === "unconfirmed" && !count(kind) },
+    el("span", { className: "icon", textContent: ICONS[kind], ariaHidden: "true" }), `${count(kind)} ${T[kind].toLowerCase()}`);
+  button.setAttribute("aria-pressed", "false");
+  button.onclick = () => {
+    filter = filter === kind ? null : kind;
+    for (const b of $("filters").children) b.setAttribute("aria-pressed", String(b === button && filter !== null));
+    for (const s of spans) s.classList.toggle("muted", filter !== null && !s.classList.contains(filter));
+    const list = visible();
+    select(list.includes(current) ? current : list[0]);
+  };
+  $("filters").append(button);
+}
+
+const visible = () => order.filter((id) => !filter || byId.get(id).verdict === filter);
+
+function step(by) {
+  const list = visible(), at = list.indexOf(current);
+  select(list[(at + by + list.length) % list.length]);
+}
+
+function select(id, { open = true, scroll = true } = {}) {
+  current = id;
+  for (const s of spans) s.classList.toggle("current", Number(s.dataset.claim) === id);
+  if (open) document.body.classList.add("open");
+  const claim = byId.get(id), list = visible();
+  $("evidence").className = claim.verdict;
+
+  const facts = el("dl");
+  const fact = (name, value, className = "") => value && facts.append(
+    el("dt", { textContent: name }), el("dd", { textContent: value, className }));
+  fact(T.report, spans.filter((s) => Number(s.dataset.claim) === id).map((s) => s.textContent).join(""));
+  fact(T.source, claim.correction, "fix");
+  fact(T.why, claim.reason);
+  fact(T.math, claim.calc.join("; "));
+  fact(T.counted, claim.count.join(", "));
+  if (claim.conflict) fact(T.conflict, T.conflictText);
+  if (claim.notes.length) fact(claim.verdict === claim.proposed ? T.note : T.failed, claim.notes.join(" "));
+  const proof = claim.verdict === "no_source" ? null : claim.verdict === "unconfirmed" ? T.proofFailed : claim.checks.includes("numbers") ? T.proofNumbers : T.proofQuote;
+  const arrow = (text, label, run) => {
+    const b = el("button", { type: "button", textContent: text, onclick: run });
+    b.setAttribute("aria-label", label);
+    return b;
+  };
+  const close = arrow("✕", T.close, () => document.body.classList.remove("open"));
+  close.id = "close";
+  $("finding").replaceChildren(
+    el("div", { className: "row" },
+      el("p", { className: "verdict" }, el("span", { className: "icon", textContent: ICONS[claim.verdict], ariaHidden: "true" }), T[claim.verdict]),
+      el("div", { className: "steps" },
+        arrow("↑", T.previous, () => step(-1)), `${list.indexOf(id) + 1} / ${list.length}`,
+        arrow("↓", T.next, () => step(1)), close)),
+    facts, ...(proof ? [el("p", { className: "proof", textContent: proof })] : []));
+
+  // One tab per view, so several quotes on a page are shown together. Opposing evidence gets its own tab.
+  const groups = new Map();
+  for (const item of [...claim.evidence].sort((a, b) => a.against - b.against)) {
+    const key = `${item.against} ${item.view}`;
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  $("tabs").replaceChildren(...[...groups.values()].map((items) => {
+    const b = el("button", { type: "button", className: items[0].against ? "against" : "" },
+      items[0].against ? el("span", { className: "icon", textContent: "\u2260", title: T.conflict }) : null,
+      `${items[0].source}, ${T.label(items[0].label)}`);
+    b.onclick = () => show(items, b);
+    return b;
+  }));
+  if (groups.size) show([...groups.values()][0], $("tabs").firstChild);
+  else $("viewer").replaceChildren(el("p", { className: "empty", textContent: T.nothing }));
+  if (scroll) spans.find((s) => Number(s.dataset.claim) === id)?.scrollIntoView({ block: "center" });
+}
+
+const draw = {
+  image(view, items) {
+    const sheet = el("div", { className: "page" }, el("img", { src: view.src, width: view.width, height: view.height, alt: "" }));
+    // Zoom in, but not so far that the highlight no longer fits the pane.
+    const marks = items.flatMap((i) => i.marks);
+    const span = Math.max(...marks.map((m) => m[0] + m[2])) - Math.min(...marks.map((m) => m[0]));
+    sheet.style.width = `${Math.min(165, Math.max(100, 8800 / span))}%`;
+    for (const item of items) for (const [left, top, width, height] of item.marks) {
+      const ink = el("div", { className: item.against ? "ink against" : "ink" });
+      Object.assign(ink.style, { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` });
+      sheet.append(ink);
+    }
+    return sheet;
+  },
+  text(view, items) {
+    const fill = (node, b, c, text) => {
+      const ranges = items.flatMap((i) => i.marks.filter((m) => m[0] === b && m[1] === c).map((m) => [m[2], m[3], i.against]));
+      let at = 0;
+      for (const [from, to, against] of ranges.sort((x, y) => x[0] - y[0])) {
+        if (to <= at) continue;
+        node.append(text.slice(at, Math.max(at, from)), el("mark", { className: against ? "against" : "", textContent: text.slice(Math.max(at, from), to) }));
+        at = to;
+      }
+      node.append(text.slice(at));
+      return node;
+    };
+    const sheet = el("div", { className: "sheet prose" });
+    let table = null;
+    view.blocks.forEach(([kind, cells], b) => {
+      if (kind !== "row") {
+        table = null;
+        sheet.append(fill(el(kind === "heading" ? "h3" : "p"), b, 0, cells[0]));
+        return;
+      }
+      if (!table) sheet.append(el("div", { className: "scroll" }, table = el("table")));
+      table.append(el("tr", {}, ...cells.map((text, c) => fill(el("td"), b, c, text))));
+    });
+    return sheet;
+  },
+  grid(view, items) {
+    const marked = new Set(view.marked.map(String));
+    return el("div", { className: "sheet" }, el("table", {},
+      el("tr", {}, el("th"), ...view.columns.map((c) => el("th", { textContent: c }))),
+      ...view.cells.map((row, r) => el("tr", {}, el("th", { textContent: view.rows[r] }),
+        ...row.map((text, c) => el("td", { textContent: text, className: marked.has(`${r},${c}`) ? `marked${items[0].against ? " against" : ""}` : "" }))))));
+  },
+};
+
+function show(items, tab) {
+  for (const b of $("tabs").children) b.setAttribute("aria-pressed", String(b === tab));
+  const viewer = $("viewer"), view = views[items[0].view], sheet = draw[view.kind](view, items);
+  viewer.replaceChildren(sheet);
+  viewer.setAttribute("aria-label", `${tab.textContent}. ${items.map((i) => i.quote).join(" / ")}`);
+  const marks = [...sheet.querySelectorAll(".ink, mark, .marked")].map((m) => m.getBoundingClientRect());
+  if (!marks.length) return;
+  // Centre the highlight, but keep its first words visible when it is wider than the pane.
+  const pane = viewer.getBoundingClientRect();
+  const left = Math.min(...marks.map((m) => m.left)), right = Math.max(...marks.map((m) => m.right));
+  viewer.scrollTop += Math.min(...marks.map((m) => m.top)) - pane.top - viewer.clientHeight / 3;
+  viewer.scrollLeft += Math.min(left - pane.left - 24, (left + right) / 2 - pane.left - viewer.clientWidth / 2);
+}
+
+const seen = new Set();
+for (const s of spans) {
+  const id = Number(s.dataset.claim);
+  s.onclick = (event) => { event.preventDefault(); select(id, { scroll: false }); };
+  if (seen.has(id)) continue;
+  seen.add(id);
+  s.tabIndex = 0;
+  s.setAttribute("role", "button");
+  s.onkeydown = (event) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(id, { scroll: false }); }
+  };
+}
+document.addEventListener("keydown", (event) => {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.key === "j") step(1);
+  if (event.key === "k") step(-1);
+  if (event.key === "Escape") document.body.classList.remove("open");
+});
+
+function more(id, title, lines) {
+  if (!lines.length) return;
+  $(id).hidden = false;
+  $(id).querySelector("summary").textContent = title(lines.length);
+  $(id).querySelector("ul").append(...lines.map((t) => el("li", { textContent: t })));
+}
+more("unchecked", T.unchecked, unchecked.map((u) => u.sentence));
+more("unread", T.unread, unread.map((u) => `${u.source}${u.pages ? `, ${T.pages(u.pages.join(", "))}` : ""}: ${u.why}`));
+const first = Object.keys(ICONS).find((kind) => count(kind));
+select(order.find((id) => byId.get(id).verdict === first), { open: false });
+</script>
+</body>
+</html>
