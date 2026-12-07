@@ -1,6 +1,6 @@
 {
   "name": "factlight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks a report against its source files and highlights the evidence for every claim in the original document.",
   "author": { "name": "codebailey", "url": "https://github.com/openbailey" },
   "homepage": "https://openbailey.github.io/factlight/",

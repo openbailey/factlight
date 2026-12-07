@@ -6,9 +6,9 @@ English · [한국어](README.ko.md)
 
 Factlight is an agent skill. It checks a report against its source files and highlights the evidence in the original document. You get one HTML file that opens anywhere.
 
-![A report on the left with two wrong claims marked in red. On the right, the original PDF page with the passage that gives the correct number highlighted.](docs/demo.gif)
+![A report on the left with wrong claims marked in red. On the right, the page of the research paper with the passage that gives the correct result highlighted.](docs/demo.gif)
 
-**[Try the live demo](https://openbailey.github.io/factlight/)**, no install needed.
+**[Try the live demo](https://openbailey.github.io/factlight/)**, no install needed. It checks 47 claims against seven research papers (131 pages). We planted the errors in the report.
 
 ## Install
 
@@ -83,4 +83,4 @@ Bug reports with a small example file help most, especially a correct claim that
 
 ## License
 
-[Apache-2.0](LICENSE). The demo shows pages from the Federal Reserve Board's *Economic Well-Being of U.S. Households* reports (public domain) and population figures from the World Bank's World Development Indicators ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Neither organization is involved in this project.
+[Apache-2.0](LICENSE). The demo shows pages from seven papers in the [ACL Anthology](https://aclanthology.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with highlights added. They are [listed in the report](examples/ai-trust-papers/report.md#papers). The authors are not involved in this project.

@@ -6,9 +6,9 @@
 
 Factlight는 AI 에이전트용 스킬입니다. 보고서를 원본 파일과 대조하고, 근거를 원본 문서 위에 형광펜처럼 표시합니다. 결과는 어디서나 열리는 HTML 파일 하나입니다.
 
-![왼쪽 보고서에 틀린 주장 두 개가 빨간색으로 표시되고, 오른쪽 원본 PDF에 올바른 숫자가 있는 문장이 강조된 화면](docs/demo.gif)
+![왼쪽 보고서에 틀린 주장이 빨간색으로 표시되고, 오른쪽 논문 원문에 올바른 내용이 강조된 화면](docs/demo.gif)
 
-**[설치 없이 데모 보기](https://openbailey.github.io/factlight/)**
+**[설치 없이 데모 보기](https://openbailey.github.io/factlight/)** 논문 7편(131쪽)과 주장 47개를 대조한 영어 예제입니다. 틀린 주장은 일부러 넣었습니다.
 
 ## 설치
 
@@ -59,4 +59,4 @@ claude plugin install factlight@factlight
 
 ## 라이선스
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](LICENSE). 데모에 쓴 논문은 [보고서 끝](examples/ai-trust-papers/report.md#papers)에 적혀 있습니다(CC BY 4.0, 강조 표시 추가).

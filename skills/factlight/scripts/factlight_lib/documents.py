@@ -22,6 +22,7 @@ import pypdfium2 as pdfium
 from markdown_it import MarkdownIt
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.cell import coordinate_from_string, column_index_from_string
+from PIL import Image
 
 from . import InputError
 from .text import INVISIBLE, one_line, visible
@@ -122,7 +123,7 @@ class PdfSource(Source):
     @staticmethod
     def _to_view(page: pdfium.PdfPage, box: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
         """PDF canvas box -> (left, top, right, bottom) percentages of the page as shown."""
-        cl, cb, cr, ct = page.get_cropbox()
+        cl, cb, cr, ct = page.get_bbox()  # unlike get_cropbox(), this follows inherited sizes
         xs = [(x - cl) / (cr - cl) * 100 for x in (box[0], box[2])]
         ys = [(ct - y) / (ct - cb) * 100 for y in (box[3], box[1])]
         xs, ys = {0: (xs, ys), 90: ([100 - y for y in ys], xs),
@@ -133,10 +134,16 @@ class PdfSource(Source):
     def view(self, page: int) -> dict:
         pdf_page = self.pdf[page - 1]
         picture = pdf_page.render(scale=min(2.0, 1800 / max(pdf_page.get_size()))).to_pil().convert("RGB")
-        buffer = io.BytesIO()
-        picture.save(buffer, "WEBP", quality=78, method=4)
-        data = base64.b64encode(buffer.getvalue()).decode()
+        # Lossless with 16 steps per color channel halves pages of text. Photos stay smaller with lossy compression.
+        steps = picture.point([round(v / 17) * 17 for v in range(256)] * 3)
+        data = base64.b64encode(min(_webp(picture, quality=78), _webp(steps, lossless=True, quality=60), key=len)).decode()
         return {"kind": "image", "src": f"data:image/webp;base64,{data}", "width": picture.width, "height": picture.height}
+
+
+def _webp(picture: Image.Image, **options) -> bytes:
+    buffer = io.BytesIO()
+    picture.save(buffer, "WEBP", method=4, **options)
+    return buffer.getvalue()
 
 
 # ---------------------------------------------------------------- flowing text

@@ -4,12 +4,15 @@
 #   "openpyxl>=3.1,<4", "python-docx>=1.1,<2", "python-pptx>=1,<2"]
 # ///
 """Run with: uv run tests/test_factlight.py"""
+import base64
+import io
 import json
 import re
 import sys
 from pathlib import Path
 
 import pytest
+from PIL import Image
 from reportlab.pdfgen import canvas
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills/factlight/scripts"))
@@ -397,6 +400,56 @@ def test_count_needs_every_item_in_the_evidence(sources):
     assert good["verdict"] == "supported"
     assert check(sources, "Two things are named", quote, count=["customers", "Customers"])["verdict"] == "unconfirmed"
     assert "Counted but not" in check(sources, "Two things are named", quote, count=["customers", "dragons"])["notes"][0]
+
+
+def test_page_images_keep_their_colors(tmp_path):
+    pdf = canvas.Canvas(str(tmp_path / "a.pdf"), pagesize=(600, 800))
+    pdf.drawString(60, 750, "Three colors")
+    colors = [(200, 30, 40), (20, 70, 190), (245, 240, 225)]
+    for k, color in enumerate(colors):
+        pdf.setFillColorRGB(*(c / 255 for c in color))
+        pdf.rect(100, 100 + 200 * k, 100, 100, stroke=0, fill=1)
+    pdf.save()
+    view = load(tmp_path)["a.pdf"].view(1)
+    picture = Image.open(io.BytesIO(base64.b64decode(view["src"].split(",")[1]))).convert("RGB")
+    assert picture.size == (view["width"], view["height"]) == (1200, 1600)
+    for k, color in enumerate(colors):
+        seen = picture.getpixel((300, 1600 - 2 * (150 + 200 * k)))
+        assert all(abs(a - b) <= 9 for a, b in zip(seen, color))
+
+
+@pytest.mark.parametrize("inherited", [False, True])
+def test_marks_fit_pages_that_inherit_their_size(tmp_path, inherited):
+    size = "/MediaBox [0 0 400 1000]"
+    stream = "BT /F1 20 Tf 100 500 Td (Revenue rose) Tj ET"
+    objects = ["<< /Type /Catalog /Pages 2 0 R >>",
+               f"<< /Type /Pages /Kids [3 0 R] /Count 1 {size if inherited else ''} >>",
+               f"<< /Type /Page /Parent 2 0 R {'' if inherited else size} /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+               f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream",
+               "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    body = "%PDF-1.4\n" + "".join(f"{n} 0 obj\n{o}\nendobj\n" for n, o in enumerate(objects, 1))
+    (tmp_path / "a.pdf").write_bytes((body + "trailer\n<< /Root 1 0 R /Size 6 >>\n%%EOF\n").encode())
+    source = load(tmp_path)["a.pdf"]
+    [[left, top, _, height]] = source.marks(1, 0, len("Revenue rose"))
+    assert left == pytest.approx(25, abs=1)
+    assert top < 50 < top + height
+
+
+@pytest.mark.parametrize("angle", [0, 90, 180, 270])
+def test_marks_cover_the_text_on_cropped_and_rotated_pages(tmp_path, angle):
+    pdf = canvas.Canvas(str(tmp_path / "a.pdf"), pagesize=(600, 800))
+    pdf.setCropBox((50, 100, 550, 700))
+    pdf.setPageRotation(angle)
+    pdf.drawString(120, 400, "Revenue rose")
+    pdf.save()
+    source = load(tmp_path)["a.pdf"]
+    view, boxes = source.view(1), source.marks(1, 0, len("Revenue rose"))
+    picture = Image.open(io.BytesIO(base64.b64decode(view["src"].split(",")[1]))).convert("L")
+    ink = picture.point(lambda v: 255 if v < 128 else 0).getbbox()
+    left, top = min(b[0] for b in boxes), min(b[1] for b in boxes)
+    right, bottom = max(b[0] + b[2] for b in boxes), max(b[1] + b[3] for b in boxes)
+    marked = [left * picture.width / 100, top * picture.height / 100, right * picture.width / 100, bottom * picture.height / 100]
+    assert all(abs(a - b) < 14 for a, b in zip(ink, marked))
 
 
 if __name__ == "__main__":

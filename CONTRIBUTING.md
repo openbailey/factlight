@@ -34,9 +34,19 @@ uv run evals/mutate.py /tmp/eval/households    # change numbers in correct claim
 
 ## Rebuild the demo
 
-Download the Federal Reserve reports for [2022](https://www.federalreserve.gov/publications/files/2022-report-economic-well-being-us-households-202305.pdf) and [2023](https://www.federalreserve.gov/publications/files/2023-report-economic-well-being-us-households-202405.pdf) as `fed-2022.pdf` and `fed-2023.pdf`, put them in a folder with `examples/household-finances/population.csv`, and run:
+The demo checks [a report](examples/ai-trust-papers/report.md) with planted errors against seven papers. Download them and build the page:
 
 ```bash
-uv run skills/factlight/scripts/factlight.py build examples/household-finances/report.md \
-  --sources FOLDER --claims examples/household-finances/claims.json -o docs/index.html
+mkdir -p /tmp/papers
+while read -r name id; do curl -fL "https://aclanthology.org/$id.pdf" -o "/tmp/papers/$name.pdf"; done <<'EOF'
+factscore 2023.emnlp-main.741
+selfcheckgpt 2023.emnlp-main.557
+verifiability 2023.findings-emnlp.467
+alce 2023.emnlp-main.398
+lost-in-the-middle 2024.tacl-1.9
+ragtruth 2024.acl-long.585
+ragas 2024.eacl-demo.16
+EOF
+uv run skills/factlight/scripts/factlight.py build examples/ai-trust-papers/report.md \
+  --sources /tmp/papers --claims examples/ai-trust-papers/claims.json -o docs/index.html
 ```
