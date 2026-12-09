@@ -31,6 +31,8 @@ Then ask your agent:
 
 Your agent does the reading, so there is no extra API key or server. The files go only where your agent already sends them.
 
+In a test from a fresh install, Claude Sonnet checked a 20-claim briefing against two papers (26 pages) in about a minute.
+
 ## What it reads
 
 | | Formats |
