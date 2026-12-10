@@ -17,7 +17,7 @@ from reportlab.pdfgen import canvas
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills/factlight/scripts"))
 import factlight as fl  # noqa: E402
-from factlight_lib import InputError, documents, numbers, text as fltext  # noqa: E402
+from factlight_lib import InputError, documents, numbers, text as fltext, web  # noqa: E402
 from factlight_lib.check import check_claim  # noqa: E402
 
 
@@ -450,6 +450,82 @@ def test_marks_cover_the_text_on_cropped_and_rotated_pages(tmp_path, angle):
     right, bottom = max(b[0] + b[2] for b in boxes), max(b[1] + b[3] for b in boxes)
     marked = [left * picture.width / 100, top * picture.height / 100, right * picture.width / 100, bottom * picture.height / 100]
     assert all(abs(a - b) < 14 for a, b in zip(ink, marked))
+
+
+def test_addresses_are_read_from_markdown_and_word(tmp_path):
+    report = tmp_path / "report.md"
+    report.write_text("See [the paper](https://example.org/a_(b).pdf). Also https://example.org/x?y=1&amp;z=2, "
+                      "<https://example.org/x?y=1&z=2#part> and (https://example.org/last).", "utf-8")
+    assert web.urls_in(report) == ["https://example.org/a_(b).pdf", "https://example.org/x?y=1&z=2", "https://example.org/last"]
+    import docx
+    document = docx.Document()
+    paragraph = document.add_paragraph("Growth was 13% (source: https://example.org/in-text).")
+    paragraph.part.relate_to("https://example.org/linked", docx.opc.constants.RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+    document.save(str(tmp_path / "report.docx"))
+    assert set(web.urls_in(tmp_path / "report.docx")) == {"https://example.org/linked", "https://example.org/in-text"}
+
+
+@pytest.mark.parametrize("url", ["http://127.0.0.1:8000/x", "http://localhost/x", "http://169.254.169.254/latest/meta-data",
+                                 "http://10.0.0.8/", "http://[::1]/", "file:///etc/passwd", "ftp://example.org/a"])
+def test_private_addresses_are_never_fetched(tmp_path, url):
+    result = web.fetch([url], tmp_path / "sources")
+    assert not result["saved"] and len(result["failed"]) <= 1
+    assert not [p for p in (tmp_path / "sources").iterdir() if p.name != web.INDEX]
+
+
+def test_fetched_pages_become_sources_with_a_link(tmp_path, monkeypatch, capsys):
+    pages = {
+        "https://example.org/report?id=7": (b"<html><body><h1>Annual report</h1><p>Revenue increased 13% to $4,217 million.</p></body></html>",
+                                            "text/html", "utf-8"),
+        "https://www.example.org/data.pdf": (b"not a pdf", "application/zip", ""),
+    }
+
+    def get(url):
+        if url not in pages:
+            raise web._Refused("the site answered 403 Forbidden")
+        return pages[url]
+
+    monkeypatch.setattr(web, "_get", get)
+    report = tmp_path / "report.md"
+    report.write_text("Revenue grew 18% ([report](https://example.org/report?id=7)) [1]. More: https://www.example.org/data.pdf "
+                      "and https://example.org/blocked [2, 3].\n\n1. https://example.org/report?id=7", "utf-8")
+    folder = tmp_path / "sources"
+    assert fl.main(["fetch", "--report", str(report), "-o", str(folder)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["saved"] == [{"url": "https://example.org/report?id=7", "source": "example.org-report-id-7.html"}]
+    assert {f["url"]: f["why"] for f in result["failed"]} == {
+        "https://www.example.org/data.pdf": "application/zip cannot be read",
+        "https://example.org/blocked": "the site answered 403 Forbidden"}
+    monkeypatch.setattr(web, "_get", lambda url: pytest.fail("a page that is already there must not be downloaded again"))
+    pages.clear()
+    again = web.fetch(["https://example.org/report?id=7"], folder)
+    assert again["saved"] == result["saved"] and not again["failed"]
+
+    claims = tmp_path / "claims.json"
+    claims.write_text(json.dumps([{"text": "Revenue grew 18%", "verdict": "contradicted", "correction": "13%", "reason": "r",
+                                   "evidence": [{"source": "example.org-report-id-7.html", "page": 1,
+                                                 "quote": "Revenue increased 13% to $4,217 million"}]}]), "utf-8")
+    out = tmp_path / "out.html"
+    assert fl.main(["build", str(report), "--sources", str(folder), "--claims", str(claims), "-o", str(out),
+                    "--social-image", "https://example.org/card.png"]) == 0
+    assert json.loads(capsys.readouterr().out)["counts"]["contradicted"] == 1
+    page = out.read_text("utf-8")
+    data = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1])
+    assert data["links"] == {"example.org-report-id-7.html": "https://example.org/report?id=7"}
+    assert {u["source"]: u["why"] for u in data["unread"]} == {
+        "https://www.example.org/data.pdf": "not downloaded: application/zip cannot be read",
+        "https://example.org/blocked": "not downloaded: the site answered 403 Forbidden"}
+    assert not data["unchecked"]  # the addresses and "[1]" marks are not facts
+    assert '<meta property="og:image" content="https://example.org/card.png">' in page
+    assert '<meta name="description" content="1 contradicted.' in page
+
+
+def test_names_of_fetched_files_are_safe_and_unique():
+    taken: set[str] = set()
+    first = web._name("https://www.example.org/a/../../etc/passwd?x=<script>", ".html", taken)
+    assert re.fullmatch(r"[\w.-]+\.html", first) and ".." not in first and not first.startswith(".")
+    assert web._name("https://www.example.org/a/../../etc/passwd?x=<script>", ".html", taken) != first
+    assert web._name("https://example.org/paper.pdf", ".pdf", taken) == "example.org-paper.pdf"
 
 
 if __name__ == "__main__":

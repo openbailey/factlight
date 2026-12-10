@@ -4,7 +4,7 @@
 
 English · [한국어](README.ko.md)
 
-Factlight is an agent skill. It checks a report against its source files and highlights the evidence in the original document. You get one HTML file that opens anywhere.
+Factlight is an agent skill. It checks a report against its sources, which can be your files or the web pages the report links to, and highlights the evidence in the original document. You get one HTML file that opens anywhere.
 
 ![A report on the left with wrong claims marked in red. On the right, the page of the research paper with the passage that gives the correct result highlighted.](docs/demo.gif)
 
@@ -29,15 +29,21 @@ Then ask your agent:
 
 > Fact-check report.md against ./sources
 
+If the report cites web pages, as research reports from AI tools do, no source folder is needed:
+
+> Fact-check research.md against the pages it links to
+
+Factlight downloads the linked pages and PDFs and checks each claim against them. You see which links really say what the report claims, and which could not be opened.
+
 Your agent does the reading, so there is no extra API key or server. The files go only where your agent already sends them.
 
-In a test from a fresh install, Claude Sonnet checked a 20-claim briefing against two papers (26 pages) in about a minute.
+In a test from a fresh install, Claude Sonnet checked a 20-claim briefing against two papers (26 pages) in about a minute. In another test it checked an 11-claim report against the three web pages it cited in 45 seconds. It found the three errors we had planted, reported the one link that did not open, and noted one claim that cited the wrong page.
 
 ## What it reads
 
 | | Formats |
 |---|---|
-| Sources | PDF, Word, PowerPoint, Excel, CSV, HTML, Markdown, text, HWPX |
+| Sources | PDF, Word, PowerPoint, Excel, CSV, HTML, Markdown, text, HWPX, and public web pages or PDFs that the report links to |
 | Reports | Markdown, text, Word, PowerPoint, HTML, HWPX |
 
 It understands numbers the way people write them: `$4.2 billion` and `4,217 million`, `34%` and "thirty-four percent", "three in ten" and 29%, `1.234,5`, `2조 2,506억`.
@@ -76,6 +82,7 @@ These are small tests with AI-written reports. Expect more mistakes on messy doc
 ## Limits
 
 - Scanned pages and old formats such as `.doc`, `.xls` and `.hwp` are not read. The page lists what was skipped.
+- Web pages that need a login or build their text with JavaScript cannot be read. The page lists them. You can save such a page from your browser as PDF and add it to the sources. Addresses inside a private network are never opened.
 - It checks a report against the files you give it, not against the world. If a source is wrong, a wrong claim can be "supported".
 - The HTML file contains images or text of the cited pages. Do not share it if you may not share the source.
 

@@ -1,6 +1,7 @@
 """Factlight internals.
 
 documents -> a common model for every file format
+web       -> download the web pages a report links to
 text      -> find a quote in a document
 numbers   -> read and compare numbers in many notations
 search    -> help the agent find passages

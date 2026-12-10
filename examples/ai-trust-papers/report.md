@@ -1,6 +1,6 @@
 # Can you trust what AI writes?
 
-*A demo report on seven research papers. Some claims are wrong on purpose.*
+*A demo report on seven research papers. Some claims are wrong on purpose: click an underlined claim to see the passage in the paper. The page was made with [Factlight](https://github.com/openbailey/factlight), a skill that lets your AI agent check a report against its sources.*
 
 ## In short
 

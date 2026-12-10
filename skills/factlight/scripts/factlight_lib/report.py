@@ -15,6 +15,7 @@ from .text import find_all
 
 _ABBREVIATIONS = r"(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)(?<!\bU\.S)(?<!\bU\.K)(?<!\bDr)(?<!\bMr)(?<!\bMs)(?<!\bNo)(?<!\bet al)(?<!\bapprox)"
 _SENTENCE_END = re.compile(_ABBREVIATIONS + r"(?<=[.!?。])\s+|(?<=。)")
+_REFERENCE = re.compile(r"https?://\S+|\[\^?\d+(?:\s*[,\u2013-]\s*\d+)*\]")  # a link or a citation mark states no fact
 
 
 def read_report(path: Path) -> str:
@@ -103,7 +104,8 @@ def render_report(markdown: str, results: list[dict]) -> tuple[str, list[str], l
             start = text.index(sentence, at)
             at = start + len(sentence)
             rest = "".join(" " if any(s <= i < e for s, e, _ in taken) else c for i, c in enumerate(sentence, start))
-            if (left := numbers_in(rest)) and any(c.isalpha() for c in sentence):
+            rest = _REFERENCE.sub(lambda m: " " * len(m[0]), rest)
+            if (left := numbers_in(rest)) and any(c.isalpha() for c in _REFERENCE.sub("", sentence)):
                 unchecked.append({"sentence": sentence.strip(), "numbers": [n.text for n in left]})
         if taken:
             _mark(token, taken, verdicts)
